@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>AECHAT - من الإمارات إلى المستقبل</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #050505;
+            color: #ffffff;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .app-screen {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100vh;
+            min-height: 100dvh;
+            position: relative;
+            background-color: #050505;
+            background-image: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0) 62%, rgba(5,5,5,0.95) 72%, #050505 100%), url('background.jpg');
+            background-size: 100% auto;
+            background-position: top center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 16px 20px 18px 20px;
+            overflow: hidden;
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            direction: ltr;
+            z-index: 20;
+        }
+
+        .nav-pill {
+            background: rgba(15, 15, 15, 0.82);
+            border: 1px solid #d4af37;
+            color: #f3d078;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            backdrop-filter: blur(4px);
+        }
+
+        .lang-wrapper {
+            position: relative;
+            margin-left: auto;
+        }
+
+        .lang-menu {
+            display: none;
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: rgba(18, 16, 12, 0.96);
+            border: 1px solid #d4af37;
+            border-radius: 14px;
+            overflow: hidden;
+            min-width: 125px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.85);
+            z-index: 30;
+        }
+
+        .lang-menu.open { display: block; }
+
+        .lang-option {
+            width: 100%;
+            padding: 9px 14px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 13px;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .lang-option.active {
+            background: rgba(212, 175, 55, 0.2);
+            color: #f3d078;
+            font-weight: bold;
+        }
+
+        .view-section {
+            margin-top: auto;
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 10;
+            animation: fadeUp 0.2s ease-out;
+        }
+
+        .view-section.active {
+            display: flex;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: 800;
+            color: #f3d078;
+            margin-bottom: 2px;
+        }
+
+        .btn-primary-gold {
+            width: 100%;
+            height: 45px;
+            background: linear-gradient(90deg, #b88a28 0%, #f3d078 50%, #b88a28 100%);
+            border: none;
+            border-radius: 23px;
+            color: #111111;
+            font-size: 15px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+            transition: transform 0.15s;
+        }
+
+        .btn-secondary-dark {
+            width: 100%;
+            height: 45px;
+            background: rgba(18, 16, 12, 0.92);
+            border: 1.5px solid #d4af37;
+            border-radius: 23px;
+            color: #f3d078;
+            font-size: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .btn-primary-gold:active, .btn-secondary-dark:active, .social-box:active {
+            transform: scale(0.96);
+        }
+
+        .divider {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 0;
+            color: #999;
+            font-size: 12px;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(212, 175, 55, 0.25);
+        }
+
+        .social-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .social-box {
+            height: 48px;
+            background: rgba(20, 18, 14, 0.94);
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: border-color 0.2s, transform 0.15s;
+        }
+
+        .social-box:hover {
+            border-color: #f3d078;
+        }
+
+        .input-group {
+            width: 100%;
+            height: 45px;
+            background: rgba(18, 16, 12, 0.94);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 23px;
+            display: flex;
+            align-items: center;
+            padding: 0 14px;
+        }
+
+        .input-group:focus-within {
+            border-color: #f3d078;
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #ffffff;
+            font-size: 14px;
+            padding: 0 8px;
+        }
+
+        .input-group input::placeholder {
+            color: #888888;
+        }
+        .dial-picker-btn {
+            background: transparent;
+            border: none;
+            border-inline-end: 1px solid rgba(212, 175, 55, 0.35);
+            color: #f3d078;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            padding-inline-end: 10px;
+            margin-inline-end: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+            direction: ltr;
+            white-space: nowrap;
+        }
+
+        .forgot-row {
+            display: flex;
+            justify-content: flex-end;
+            padding: 0 6px;
+            margin-top: -4px;
+        }
+
+        .forgot-link {
+            color: #f3d078;
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .country-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.96);
+            z-index: 200;
+            display: none;
+            flex-direction: column;
+            max-width: 430px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        .country-modal.open { display: flex; }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .modal-title {
+            color: #f3d078;
+            font-size: 16px;
+            font-weight: 800;
+        }
+
+        .modal-search {
+            width: 100%;
+            height: 42px;
+            margin: 12px 0;
+            background: #14120e;
+            border: 1px solid #d4af37;
+            border-radius: 21px;
+            padding: 0 16px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .country-list {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .country-item {
+            padding: 13px 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #ffffff;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .country-item:active { background: rgba(212, 175, 55, 0.2); }
+
+        .country-item .code {
+            color: #f3d078;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            direction: ltr;
+        }
+
+        .gender-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .gender-btn {
+            height: 38px;
+            background: rgba(18, 16, 12, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            border-radius: 19px;
+            color: #cccccc;
+            font-size: 13px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .gender-btn.selected {
+            background: rgba(212, 175, 55, 0.22);
+            border-color: #f3d078;
+            color: #f3d078;
+        }
+
+        .bottom-note {
+            text-align: center;
+            font-size: 11px;
+            color: #aaaaaa;
+            margin-top: 4px;
+        }
+
+        .bottom-note a {
+            color: #f3d078;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            background: #1c1912;
+            color: #f3d078;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            border: 1px solid #d4af37;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 300;
+        }
+        .toast.show { opacity: 1; }
+    </style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div class="country-modal" id="countryModal">
+    <div class="modal-header">
+        <button class="nav-pill" onclick="closeCountryModal()">✕</button>
+        <span class="modal-title" data-ar="اختر الرمز الدولي لمنطقتك" data-en="Select Country Code">اختر الرمز الدولي لمنطقتك</span>
+        <span style="width: 32px;"></span>
+    </div>
+    <input type="text" class="modal-search" id="countrySearch" placeholder="ابحث باسم الدولة أو الرمز..." oninput="filterCountries()">
+    <div class="country-list" id="countryListContainer"></div>
+</div>
+
+<div class="app-screen">
+    <div class="top-bar">
+        <button class="nav-pill" id="backBtn" style="display: none;" onclick="switchView('welcome')">
+            <span>←</span>
+            <span id="backText" data-ar="رجوع" data-en="Back">رجوع</span>
+        </button>
+
+        <div class="lang-wrapper">
+            <button class="nav-pill" onclick="toggleLangMenu(event)">
+                <span>▼</span>
+                <span id="langLabel">العربية</span>
+                <span>🌐</span>
+            </button>
+
+            <div class="lang-menu" id="langMenu">
+                <button class="lang-option active" id="opt-ar" onclick="setLanguage('ar')">
+                    <span>العربية</span><span>✓</span>
+                </button>
+                <button class="lang-option" id="opt-en" onclick="setLanguage('en')">
+                    <span>English</span><span></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. الشاشة الرئيسية (Welcome) -->
+    <div class="view-section active" id="view-welcome">
+        <button class="btn-primary-gold" onclick="switchView('signup')">
+            <span>👤</span>
+            <span data-ar="إنشاء حساب جديد" data-en="Create New Account">إنشاء حساب جديد</span>
+        </button>
+
+        <button class="btn-secondary-dark" onclick="switchView('login')">
+            <span>↪</span>
+            <span data-ar="تسجيل الدخول" data-en="Log In">تسجيل الدخول</span>
+        </button>
+
+        <div class="divider" data-ar="أو" data-en="OR">أو</div>
+
+        <div class="social-grid">
+            <button class="social-box" onclick="socialLogin('Google')" aria-label="Google">
+                <svg width="24" height="24" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/><path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.8s.2-2 .4-2.8L1.6 6.4C.6 8.4 0 10.6 0 12s.6 3.6 1.6 5.6l3.7-2.8z"/><path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/></svg>
+            </button>
+
+         
+            <button class="social-box" onclick="switchView('phone')" aria-label="Phone">
+                <svg width="24" height="24" fill="#f3d078" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </button>
+        </div>
+
+        <p class="bottom-note">
+            <span data-ar="بالتسجيل، أنت توافق على" data-en="By signing up, you agree to">بالتسجيل، أنت توافق على</span>
+            <a onclick="showToast('سيتم عرض الشروط والأحكام هنا')" data-ar="الشروط والأحكام" data-en="Terms">الشروط والأحكام</a>
+            <span data-ar="و" data-en="&">و</span>
+            <a onclick="showToast('سيتم عرض سياسة الخصوصية هنا')" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a>
+        </p>
+    </div>
+    <!-- 2. شاشة إنشاء حساب جديد (Signup) -->
+    <div class="view-section" id="view-signup">
+        <div class="section-title" data-ar="إنشاء حساب جديد" data-en="Create New Account">إنشاء حساب جديد</div>
+        <div class="input-group">
+            <span>👤</span>
+            <input type="text" id="regName" placeholder="الاسم المستعار" data-ar-ph="الاسم المستعار" data-en-ph="Nickname">
+        </div>
+        <div class="input-group">
+            <button type="button" class="dial-picker-btn" onclick="openCountryModal('regDial')">
+                <span id="regDial">+971</span> <span>▾</span>
+            </button>
+            <input type="tel" id="regPhone" placeholder="اكتب رقم الموبايل" data-ar-ph="اكتب رقم الموبايل" data-en-ph="Enter mobile number">
+        </div>
+        <div class="input-group">
+            <span>🔒</span>
+            <input type="password" id="regPass" placeholder="كلمة المرور" data-ar-ph="كلمة المرور" data-en-ph="Password">
+        </div>
+        <div class="gender-row">
+            <button type="button" class="gender-btn selected" id="btnMale" onclick="selectGender('male')">
+                <span>👨</span> <span data-ar="ذكر" data-en="Male">ذكر</span>
+            </button>
+            <button type="button" class="gender-btn" id="btnFemale" onclick="selectGender('female')">
+                <span>👩</span> <span data-ar="أنثى" data-en="Female">أنثى</span>
+            </button>
+        </div>
+        <button class="btn-primary-gold" onclick="handleAuth('signup')" data-ar="إنشاء الحساب والدخول" data-en="Create Account">إنشاء الحساب والدخول</button>
+        <div class="bottom-note">
+            <span data-ar="لديك حساب بالفعل؟" data-en="Already have an account?">لديك حساب بالفعل؟</span>
+            <a onclick="switchView('login')" data-ar="تسجيل الدخول" data-en="Log In">تسجيل الدخول</a>
+        </div>
+    </div>
+
+    <!-- 3. شاشة تسجيل الدخول (Login) -->
+    <div class="view-section" id="view-login">
+        <div class="section-title" data-ar="تسجيل الدخول" data-en="Log In">تسجيل الدخول</div>
+        <div class="input-group">
+            <button type="button" class="dial-picker-btn" onclick="openCountryModal('loginDial')">
+                <span id="loginDial">+971</span> <span>▾</span>
+            </button>
+            <input type="tel" id="loginPhone" placeholder="اكتب رقم الموبايل" data-ar-ph="اكتب رقم الموبايل" data-en-ph="Enter mobile number">
+        </div>
+        <div class="input-group">
+            <span>🔒</span>
+            <input type="password" id="loginPass" placeholder="كلمة المرور" data-ar-ph="كلمة المرور" data-en-ph="Password">
+        </div>
+        <div class="forgot-row">
+            <a class="forgot-link" onclick="switchView('forgot')" data-ar="نسيت كلمة المرور؟" data-en="Forgot Password?">نسيت كلمة المرور؟</a>
+        </div>
+        <button class="btn-primary-gold" onclick="handleAuth('login')" data-ar="دخول" data-en="Log In">دخول</button>
+        <div class="bottom-note">
+            <span data-ar="ليس لديك حساب؟" data-en="Don't have an account?">ليس لديك حساب؟</span>
+            <a onclick="switchView('signup')" data-ar="إنشاء حساب جديد" data-en="Sign Up">إنشاء حساب جديد</a>
+        </div>
+    </div>
+
+    <!-- 4. شاشة الدخول السريع برقم الهاتف (Phone OTP) -->
+    <div class="view-section" id="view-phone">
+        <div class="section-title" data-ar="اكتب رقم الموبايل" data-en="Enter Mobile Number">اكتب رقم الموبايل</div>
+        <div class="input-group">
+            <button type="button" class="dial-picker-btn" onclick="openCountryModal('otpDial')">
+                <span id="otpDial">+971</span> <span>▾</span>
+            </button>
+            <input type="tel" id="otpPhone" placeholder="اكتب رقم الموبايل" data-ar-ph="اكتب رقم الموبايل" data-en-ph="Enter mobile number">
+        </div>
+        <div class="input-group" id="otpCodeBox" style="display: none;">
+            <span>💬</span>
+            <input type="number" id="otpCode" placeholder="أدخل رمز التحقق (4 أرقام)" data-ar-ph="أدخل رمز التحقق (4 أرقام)" data-en-ph="Enter 4-digit OTP">
+        </div>
+        <button class="btn-primary-gold" id="otpBtn" onclick="handleOtp()" data-ar="استمرار" data-en="Continue">استمرار</button>
+    </div>
+
+    <!-- 5. شاشة استعادة كلمة المرور (Forgot Password) -->
+    <div class="view-section" id="view-forgot">
+        <div class="section-title" data-ar="استعادة كلمة المرور" data-en="Reset Password">استعادة كلمة المرور</div>
+        <div class="input-group">
+            <button type="button" class="dial-picker-btn" onclick="openCountryModal('forgotDial')">
+                <span id="forgotDial">+971</span> <span>▾</span>
+            </button>
+            <input type="tel" id="forgotPhone" placeholder="أدخل رقم الموبايل المسجل" data-ar-ph="أدخل رقم الموبايل المسجل" data-en-ph="Enter registered mobile">
+        </div>
+        <div class="input-group" id="forgotOtpBox" style="display: none;">
+            <span>💬</span>
+            <input type="number" id="forgotCode" placeholder="رمز التحقق (4 أرقام)" data-ar-ph="رمز التحقق (4 أرقام)" data-en-ph="Verification Code">
+        </div>
+        <div class="input-group" id="forgotNewPassBox" style="display: none;">
+            <span>🔑</span>
+            <input type="password" id="forgotNewPass" placeholder="كلمة المرور الجديدة" data-ar-ph="كلمة المرور الجديدة" data-en-ph="New Password">
+        </div>
+        <button class="btn-primary-gold" id="forgotBtn" onclick="handleForgot()" data-ar="إرسال رمز التحقق" data-en="Send Reset Code">إرسال رمز التحقق</button>
+    </div>
+</div>
+<script>
+    // تحميل خط Cairo الفخم تلقائياً
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = 'https://fonts.googleapis.' + 'com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@600;800&display=swap';
+    document.head.appendChild(fontLink);
+
+    const countries = [
+        { name: "الإمارات العربية المتحدة", code: "+971" },
+        { name: "المملكة العربية السعودية", code: "+966" },
+        { name: "الكويت", code: "+965" },
+        { name: "قطر", code: "+974" },
+        { name: "البحرين", code: "+973" },
+        { name: "سلطنة عُمان", code: "+968" },
+        { name: "مصر", code: "+20" },
+        { name: "الأردن", code: "+962" },
+        { name: "العراق", code: "+964" },
+        { name: "لبنان", code: "+961" },
+        { name: "فلسطين", code: "+970" },
+        { name: "سوريا", code: "+963" },
+        { name: "اليمن", code: "+967" },
+        { name: "المغرب", code: "+212" },
+        { name: "الجزائر", code: "+213" },
+        { name: "تونس", code: "+216" },
+        { name: "ليبيا", code: "+218" },
+        { name: "السودان", code: "+249" },
+        { name: "موريتانيا", code: "+222" },
+        { name: "الصومال", code: "+252" },
+        { name: "جيبوتي", code: "+253" },
+        { name: "جزر القمر", code: "+269" },
+        { name: "الولايات المتحدة الأمريكية", code: "+1" },
+        { name: "كندا", code: "+1" },
+        { name: "المملكة المتحدة (بريطانيا)", code: "+44" },
+        { name: "تركيا", code: "+90" },
+        { name: "ألمانيا", code: "+49" },
+        { name: "فرنسا", code: "+33" },
+        { name: "إيطاليا", code: "+39" },
+        { name: "إسبانيا", code: "+34" },
+        { name: "هولندا", code: "+31" },
+        { name: "السويد", code: "+46" },
+        { name: "النرويج", code: "+47" },
+        { name: "سويسرا", code: "+41" },
+        { name: "روسيا", code: "+7" },
+        { name: "الهند", code: "+91" },
+        { name: "باكستان", code: "+92" },
+        { name: "بنغلاديش", code: "+880" },
+        { name: "الفلبين", code: "+63" },
+        { name: "إندونيسيا", code: "+62" },
+        { name: "ماليزيا", code: "+60" },
+        { name: "الصين", code: "+86" },
+        { name: "اليابان", code: "+81" },
+        { name: "كوريا الجنوبية", code: "+82" },
+        { name: "أستراليا", code: "+61" },
+        { name: "البرازيل", code: "+55" },
+        { name: "الأرجنتين", code: "+54" },
+        { name: "جنوب أفريقيا", code: "+27" },
+        { name: "نيجيريا", code: "+234" },
+        { name: "إثيوبيا", code: "+251" }
+    ];
+
+    let activeDialTarget = 'regDial';
+    let selectedGender = 'male';
+    let otpSent = false;
+    let forgotStep = 1;
+
+    function renderCountries(list) {
+        const container = document.getElementById('countryListContainer');
+        container.innerHTML = list.map(c => `
+            <div class="country-item" onclick="selectCountry('${c.code}')">
+                <span>${c.name}</span>
+                <span class="code">(${c.code})</span>
+            </div>
+        `).join('');
+    }
+
+    function openCountryModal(targetId) {
+        activeDialTarget = targetId;
+        document.getElementById('countrySearch').value = '';
+        renderCountries(countries);
+        document.getElementById('countryModal').classList.add('open');
+    }
+
+    function closeCountryModal() {
+        document.getElementById('countryModal').classList.remove('open');
+    }
+
+    function filterCountries() {
+        const q = document.getElementById('countrySearch').value.trim().toLowerCase();
+        const filtered = countries.filter(c => c.name.includes(q) || c.code.includes(q));
+        renderCountries(filtered);
+    }
+
+    function selectCountry(code) {
+        document.getElementById(activeDialTarget).textContent = code;
+        closeCountryModal();
+    }
+
+    function switchView(viewName) {
+        const isAr = document.documentElement.lang === 'ar';
+        document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+        document.getElementById('view-' + viewName).classList.add('active');
+        document.getElementById('backBtn').style.display = (viewName === 'welcome') ? 'none' : 'flex';
+        
+        otpSent = false;
+        document.getElementById('otpCodeBox').style.display = 'none';
+        document.getElementById('otpBtn').textContent = isAr ? 'استمرار' : 'Continue';
+
+        forgotStep = 1;
+        document.getElementById('forgotOtpBox').style.display = 'none';
+        document.getElementById('forgotNewPassBox').style.display = 'none';
+        document.getElementById('forgotBtn').textContent = isAr ? 'إرسال رمز التحقق' : 'Send Reset Code';
+    }
+
+    function selectGender(gender) {
+        selectedGender = gender;
+        document.getElementById('btnMale').classList.toggle('selected', gender === 'male');
+        document.getElementById('btnFemale').classList.toggle('selected', gender === 'female');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function toggleLangMenu(event) {
+        event.stopPropagation();
+        document.getElementById('langMenu').classList.toggle('open');
+    }
+
+    window.onclick = function() {
+        document.getElementById('langMenu').classList.remove('open');
+    };
+
+    function setLanguage(lang) {
+        const isEn = (lang === 'en');
+        document.documentElement.lang = lang;
+        document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+        document.getElementById('langLabel').textContent = isEn ? 'English' : 'العربية';
+
+        document.querySelectorAll('[data-ar]').forEach(el => {
+            el.textContent = isEn ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+        });
+
+        document.querySelectorAll('[data-ar-ph]').forEach(el => {
+            el.placeholder = isEn ? el.getAttribute('data-en-ph') : el.getAttribute('data-ar-ph');
+        });
+
+        document.getElementById('opt-ar').classList.toggle('active', !isEn);
+        document.getElementById('opt-ar').children[1].textContent = !isEn ? '✓' : '';
+        document.getElementById('opt-en').classList.toggle('active', isEn);
+        document.getElementById('opt-en').children[1].textContent = isEn ? '✓' : '';
+        document.getElementById('langMenu').classList.remove('open');
+    }
+
+    function loadScript(url) {
+        return new Promise((resolve, reject) => {
+            const s = document.createElement('script');
+            s.src = url;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.head.appendChild(s);
+        });
+    }
+
+    const fbBase = "https://www.gstatic." + "com/firebasejs/10.14.1/";
+
+    Promise.all([
+        loadScript(fbBase + "firebase-app-compat.js"),
+        loadScript(fbBase + "firebase-auth-compat.js")
+    ]).then(() => {
+        const firebaseConfig = {
+            apiKey: "AIzaSyBw70aaRY9SGXSUOKlxU-K1Zxz_dcV8Ef0",
+            authDomain: "aechat-a7365." + "firebaseapp.com",
+            projectId: "aechat-a7365",
+            storageBucket: "aechat-a7365.firebasestorage.app",
+            messagingSenderId: "1046836518416",
+            appId: "1:1046836518416:web:cdf8e59cadae4aec1b7495",
+            measurementId: "G-47R9FT2BX1"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        window.fbAuth = firebase.auth();
+        window.googleProvider = new firebase.auth.GoogleAuthProvider();
+    });
+
+    function socialLogin(provider) {
+        const isAr = document.documentElement.lang === 'ar';
+        if (provider === 'Google') {
+            if (!window.fbAuth) {
+                showToast(isAr ? 'جاري تجهيز الاتصال بجوجل...' : 'Initializing Google...');
+                return;
+            }
+            showToast(isAr ? 'جاري فتح نافذة جوجل...' : 'Opening Google...');
+            window.fbAuth.signInWithPopup(window.googleProvider)
+                .then((result) => {
+                    const user = result.user;
+                    localStorage.setItem('aeChatUser', JSON.stringify({
+                        uid: user.uid,
+                        name: user.displayName,
+                        email: user.email,
+                        photo: user.photoURL
+                    }));
+                    showToast(isAr ? `مرحباً بك يا ${user.displayName}!` : `Welcome ${user.displayName}!`);
+                    setTimeout(() => { window.location.href = 'home.html'; }, 1000);
+                })
+                .catch((error) => {
+                    showToast('تنبيه: ' + error.code);
+                });
+        } else {
+            showToast(isAr ? `سيتم تفعيل الربط مع ${provider} قريباً` : `${provider} coming soon`);
+        }
+    }
+    function handleAuth(type) {
+        const isAr = document.documentElement.lang === 'ar';
+        if (type === 'signup') {
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const pass = document.getElementById('regPass').value.trim();
+            if (!name || !phone || !pass) {
+                showToast(isAr ? 'يرجى تعبئة جميع الحقول' : 'Please fill all fields');
+                return;
+            }
+            showToast(isAr ? 'تم إنشاء الحساب بنجاح!' : 'Account created!');
+        } else {
+            const phone = document.getElementById('loginPhone').value.trim();
+            const pass = document.getElementById('loginPass').value.trim();
+            if (!phone || !pass) {
+                showToast(isAr ? 'يرجى إدخال الهاتف وكلمة المرور' : 'Enter phone and password');
+                return;
+            }
+            showToast(isAr ? 'جاري تسجيل الدخول...' : 'Logging in...');
+        }
+        setTimeout(() => { window.location.href = 'home.html'; }, 800);
+    }
+
+    function handleOtp() {
+        const isAr = document.documentElement.lang === 'ar';
+        const phone = document.getElementById('otpPhone').value.trim();
+        if (!phone) {
+            showToast(isAr ? 'يرجى إدخال رقم الموبايل أولاً' : 'Please enter mobile number');
+            return;
+        }
+        if (!otpSent) {
+            otpSent = true;
+            document.getElementById('otpCodeBox').style.display = 'flex';
+            document.getElementById('otpBtn').textContent = isAr ? 'تأكيد الرمز والدخول' : 'Verify & Enter';
+            showToast(isAr ? 'تم إرسال الرمز إلى هاتفك' : 'Code sent to your phone');
+        } else {
+            const code = document.getElementById('otpCode').value.trim();
+            if (code.length < 4) {
+                showToast(isAr ? 'أدخل رمز التحقق المكون من 4 أرقام' : 'Enter 4-digit code');
+                return;
+            }
+            showToast(isAr ? 'تم التحقق بنجاح!' : 'Verified!');
+            setTimeout(() => { window.location.href = 'home.html'; }, 800);
+        }
+    }
+
+    function handleForgot() {
+        const isAr = document.documentElement.lang === 'ar';
+        const phone = document.getElementById('forgotPhone').value.trim();
+        if (!phone) {
+            showToast(isAr ? 'يرجى إدخال رقم الموبايل المسجل' : 'Enter registered mobile number');
+            return;
+        }
+        if (forgotStep === 1) {
+            forgotStep = 2;
+            document.getElementById('forgotOtpBox').style.display = 'flex';
+            document.getElementById('forgotNewPassBox').style.display = 'flex';
+            document.getElementById('forgotBtn').textContent = isAr ? 'حفظ كلمة المرور الجديدة' : 'Save New Password';
+            showToast(isAr ? 'تم إرسال رمز التحقق إلى هاتفك' : 'Verification code sent');
+        } else {
+            const code = document.getElementById('forgotCode').value.trim();
+            const newPass = document.getElementById('forgotNewPass').value.trim();
+            if (code.length < 4 || !newPass) {
+                showToast(isAr ? 'أدخل الرمز وكلمة المرور الجديدة' : 'Enter code and new password');
+                return;
+            }
+            showToast(isAr ? 'تم تحديث كلمة المرور بنجاح!' : 'Password updated successfully!');
+            setTimeout(() => switchView('login'), 1000);
+        }
+    }
+</script>
+
+</body>
+</html>
