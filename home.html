@@ -170,7 +170,7 @@
         .banner-slides {
             display: flex;
             height: 100%;
-            transition: transform 0.5s ease-in-out;
+            will-change: transform;
         }
 
         .banner-slide {
@@ -207,6 +207,7 @@
             height: 6px;
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.35);
+            transition: width 0.25s, background 0.25s;
         }
 
         .banner-dots span.active {
@@ -234,11 +235,10 @@
             height: 100%;
             object-fit: cover;
         }
-
         .category-tabs {
             display: flex;
-            gap: 8px;
-            padding: 6px 14px;
+            gap: 7px;
+            padding: 5px 14px;
             overflow-x: auto;
             scrollbar-width: none;
         }
@@ -246,12 +246,12 @@
         .category-tabs::-webkit-scrollbar { display: none; }
 
         .cat-pill {
-            padding: 5px 14px;
+            padding: 5px 13px;
             border-radius: 18px;
             background: rgba(24, 21, 16, 0.92);
             border: 1px solid rgba(212, 175, 55, 0.25);
             color: #aaaaaa;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 600;
             cursor: pointer;
             white-space: nowrap;
@@ -263,11 +263,12 @@
             color: #f3d078;
             font-weight: 700;
         }
+
         .rooms-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 8px;
-            padding: 6px 14px 12px 14px;
+            padding: 6px 14px 10px 14px;
         }
 
         .room-card-3 {
@@ -278,12 +279,6 @@
             display: flex;
             flex-direction: column;
             cursor: pointer;
-            transition: transform 0.15s, border-color 0.2s;
-        }
-
-        .room-card-3:active {
-            transform: scale(0.96);
-            border-color: #f3d078;
         }
 
         .room-cover-box {
@@ -313,37 +308,7 @@
             font-weight: 700;
         }
 
-        .room-wave-mini {
-            position: absolute;
-            bottom: 5px;
-            left: 5px;
-            display: flex;
-            align-items: flex-end;
-            gap: 2px;
-            height: 12px;
-            padding: 2px 5px;
-            border-radius: 5px;
-            background: rgba(0, 0, 0, 0.72);
-        }
-
-        .room-wave-mini span {
-            width: 2px;
-            background: #f3d078;
-            border-radius: 2px;
-            animation: waveAnim 0.85s infinite ease-in-out;
-        }
-
-        .room-wave-mini span:nth-child(2) { animation-delay: 0.2s; height: 8px; }
-        .room-wave-mini span:nth-child(3) { animation-delay: 0.4s; height: 5px; }
-
-        @keyframes waveAnim {
-            0%, 100% { height: 3px; }
-            50% { height: 9px; }
-        }
-
-        .room-meta-3 {
-            padding: 6px 7px;
-        }
+        .room-meta-3 { padding: 6px 7px; }
 
         .room-title-3 {
             font-size: 11px;
@@ -352,15 +317,14 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            margin-bottom: 2px;
         }
 
         .room-sub-3 {
             display: flex;
             justify-content: space-between;
-            align-items: center;
             font-size: 9.5px;
             color: #999999;
+            margin-top: 2px;
         }
         .tab-page {
             display: none;
@@ -368,15 +332,48 @@
             animation: fadeIn 0.2s ease-out;
         }
 
-        .tab-page.active {
-            display: flex;
-        }
+        .tab-page.active { display: flex; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
+        .trend-card {
+            margin: 0 14px 8px 14px;
+            padding: 11px 13px;
+            border-radius: 13px;
+            background: #14120e;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .rank-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid #d4af37;
+            color: #f3d078;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .family-tier-badge {
+            padding: 2px 9px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(243, 208, 120, 0.45);
+            color: #f3d078;
+            font-size: 10.5px;
+            font-weight: 700;
+        }
         .msg-grid-4 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -395,10 +392,6 @@
             cursor: pointer;
         }
 
-        .msg-box-card:active {
-            border-color: #f3d078;
-        }
-
         .msg-box-title {
             font-size: 12.5px;
             font-weight: 800;
@@ -408,38 +401,6 @@
         .msg-box-sub {
             font-size: 10.5px;
             color: #aaaaaa;
-        }
-
-        .friend-req-card {
-            background: #14120e;
-            border: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 12px;
-            padding: 10px 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .req-btn-ok {
-            padding: 5px 12px;
-            border-radius: 8px;
-            background: rgba(74, 222, 128, 0.16);
-            border: 1px solid #4ade80;
-            color: #4ade80;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .req-btn-no {
-            padding: 5px 10px;
-            border-radius: 8px;
-            background: rgba(248, 113, 113, 0.16);
-            border: 1px solid #f87171;
-            color: #f87171;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
         }
 
         .stats-row-3 {
@@ -469,6 +430,7 @@
             font-size: 10.5px;
             color: #999999;
         }
+
         .levels-row {
             width: 100%;
             display: grid;
@@ -486,7 +448,6 @@
             color: #f3d078;
             font-weight: 700;
         }
-
         .wallet-card-dual {
             margin: 10px 14px;
             padding: 14px 16px;
@@ -573,7 +534,7 @@
         .sheet-box {
             width: 100%;
             max-width: 430px;
-            max-height: 85vh;
+            max-height: 86vh;
             overflow-y: auto;
             background: #12100c;
             border-top: 1.5px solid #d4af37;
@@ -605,6 +566,28 @@
             color: #111111;
             font-size: 13px;
             font-weight: 800;
+            cursor: pointer;
+        }
+
+        .req-btn-ok {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: rgba(74, 222, 128, 0.16);
+            border: 1px solid #4ade80;
+            color: #4ade80;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .banner-req-btn {
+            padding: 6px 11px;
+            border-radius: 10px;
+            background: rgba(212, 175, 55, 0.16);
+            border: 1px solid #d4af37;
+            color: #f3d078;
+            font-size: 11px;
+            font-weight: 700;
             cursor: pointer;
         }
 
@@ -670,35 +653,36 @@
                 <div class="banner-slide">
                     <div>
                         <span style="font-size:10px;color:#f3d078;background:rgba(0,0,0,0.6);padding:2px 8px;border-radius:6px;border:1px solid #d4af37;">إعلان الإدارة</span>
-                        <h3 style="font-size:14px;color:#f3d078;margin-top:4px;">بطولة كأس الروم الأسبوعي</h3>
-                        <p style="font-size:11px;color:#ccc;">كل يوم خميس — جوائز ملكية لأقوى المجالس والداعمين</p>
+                        <h3 style="font-size:14px;color:#f3d078;margin-top:4px;">كأس الروم الأسبوعي (الخميس - الأربعاء)</h3>
+                        <p style="font-size:11px;color:#ccc;">10% من إجمالي دعم الغرفة توزع أوتوماتيكياً كل خميس</p>
                     </div>
                 </div>
             </div>
             <div class="banner-dots" id="adminBannerDots"><span class="active"></span></div>
         </div>
 
-        <!-- تصنيفات المجالس -->
-        <div class="category-tabs">
-            <button class="cat-pill active" onclick="filterRooms('all', this)">الكل</button>
-            <button class="cat-pill" onclick="filterRooms('uae', this)">الإمارات</button>
-            <button class="cat-pill" onclick="filterRooms('gulf', this)">الخليج</button>
-            <button class="cat-pill" onclick="filterRooms('pk', this)">جولات PK</button>
-            <button class="cat-pill" onclick="filterRooms('games', this)">ألعاب</button>
+        <!-- فلتر القارات والدول -->
+        <div class="category-tabs" id="continentTabs">
+            <button class="cat-pill active" onclick="selectContinent('all', this)">الكل</button>
+            <button class="cat-pill" onclick="selectContinent('arab', this)">الوطن العربي</button>
+            <button class="cat-pill" onclick="selectContinent('europe', this)">أوروبا</button>
+            <button class="cat-pill" onclick="selectContinent('asia', this)">آسيا</button>
+            <button class="cat-pill" onclick="selectContinent('america', this)">أمريكا</button>
+            <button class="cat-pill" onclick="selectContinent('africa', this)">أفريقيا</button>
         </div>
+        <div class="category-tabs" id="countrySubTabs" style="display:none; padding-top:0;"></div>
         <!-- أول 6 غرف (3 × 2) -->
         <div class="rooms-grid-3" id="roomsGridTop" style="padding-bottom: 6px;"></div>
 
-        <!-- البانر الأوسط للأعضاء وهدايا الإدارة (تحت الغرفة السادسة) -->
+        <!-- البانر الأوسط التتابعي (تحت الغرفة السادسة مباشرة) -->
         <div class="banner-slider-wrap" style="margin-top: 4px; margin-bottom: 8px;">
             <div class="banner-slides" id="memberBannerSlides">
                 <div class="banner-slide">
                     <div>
-                        <span style="font-size:10px;color:#f3d078;background:rgba(0,0,0,0.6);padding:2px 8px;border-radius:6px;border:1px solid #d4af37;">مساحة الأعضاء VIP</span>
-                        <h3 style="font-size:13px;color:#f3d078;margin-top:4px;">اعرض مجلسك أو تهنئتك هنا</h3>
-                        <p style="font-size:10px;color:#ccc;">مقاس معتمد (900×300) — مجاناً لهدايا الإدارة أو بالكوينز</p>
+                        <span style="font-size:10px;color:#f3d078;background:rgba(0,0,0,0.6);padding:2px 8px;border-radius:6px;border:1px solid #d4af37;">مساحة التميز VIP</span>
+                        <h3 style="font-size:13px;color:#f3d078;margin-top:4px;">مجالس وإعلانات كبار الشخصيات</h3>
+                        <p style="font-size:10px;color:#ccc;">لإضافة إعلانك: ادخل تبويب حسابي ثم اختر رفع بنر إعلاني</p>
                     </div>
-                    <button class="banner-req-btn" onclick="openModal('bannerReqModal')">رفع بنر</button>
                 </div>
             </div>
             <div class="banner-dots" id="memberBannerDots"><span class="active"></span></div>
@@ -746,22 +730,35 @@
         </div>
     </div>
 
-    <!-- 3. تبويب لحظات (Moments) -->
-    <div class="tab-page" id="tab-moments">
-        <div class="menu-list" style="margin-top: 14px;">
-            <div class="menu-item" style="flex-direction: column; align-items: flex-start; gap: 6px;">
-                <span style="color: #f3d078; font-size: 13px;">بيئة AECHAT الآمنة</span>
-                <p style="font-size: 12px; color: #cccccc; font-weight: 400;">تخضع المنشورات والصور للفحص الذكي لضمان الاحترام والالتزام بالأنظمة الإماراتية.</p>
-            </div>
+    <!-- 3. تبويب العائلات والترند (Families & Top 20 Trend) -->
+    <div class="tab-page" id="tab-families">
+        <div class="category-tabs" style="padding-top:10px;">
+            <button class="cat-pill active" onclick="switchFamilySub('families', this)">العائلات حسب الدول</button>
+            <button class="cat-pill" onclick="switchFamilySub('supporters', this)">ترند الداعمين (24س)</button>
+            <button class="cat-pill" onclick="switchFamilySub('receivers', this)">ترند المدعومين (24س)</button>
+            <button class="cat-pill" onclick="switchFamilySub('rooms', this)">ترند الغرف (24س)</button>
+            <button class="cat-pill" onclick="switchFamilySub('pk', this)">جولات PK (الساعة)</button>
         </div>
+
+        <div id="sub-families" style="display:flex;flex-direction:column;">
+            <div class="menu-list" style="margin-top:6px;">
+                <div class="menu-item" style="justify-content:space-between;">
+                    <span>تأسيس عائلة جديدة</span>
+                    <button class="create-room-btn" onclick="openModal('createFamilyModal')">إنشاء عائلة</button>
+                </div>
+            </div>
+            <div id="familiesListContainer"></div>
+        </div>
+
+        <div id="sub-trend-list" style="display:none;flex-direction:column;margin-top:6px;"></div>
     </div>
 
-    <!-- 4. تبويب الرسائل (Messages - الأقسام الأربعة) -->
+    <!-- 4. تبويب الرسائل (Messages) -->
     <div class="tab-page" id="tab-messages">
         <div class="msg-grid-4">
             <div class="msg-box-card" onclick="openModal('friendReqModal')">
                 <div class="msg-box-title">طلبات الصداقة</div>
-                <div class="msg-box-sub" id="friendReqCountText">قبول أو رفض الطلبات</div>
+                <div class="msg-box-sub">قبول أو رفض الطلبات</div>
             </div>
 
             <div class="msg-box-card" onclick="openModal('aiModal')">
@@ -771,7 +768,7 @@
 
             <div class="msg-box-card" onclick="openModal('teamMsgModal')">
                 <div class="msg-box-title">فريق AECHAT</div>
-                <div class="msg-box-sub">رسائل الإدارة وهدايا البنر</div>
+                <div class="msg-box-sub">رسائل الإدارة وجوائز PK</div>
             </div>
 
             <div class="msg-box-card" onclick="openModal('systemAlertModal')">
@@ -780,6 +777,7 @@
             </div>
         </div>
     </div>
+
     <!-- 5. تبويب حسابي (Profile) -->
     <div class="tab-page" id="tab-profile">
         <div class="menu-list" style="margin-top: 12px; align-items: center; text-align: center; background: #14120e; padding: 16px; border-radius: 16px; border: 1px solid rgba(212, 175, 55, 0.35);">
@@ -790,23 +788,12 @@
             <span class="user-id-badge" id="profileId" style="font-size: 11px; padding: 2px 10px;">ID: 100842</span>
             <span id="mysteryStatusBadge" style="display: none; font-size: 11px; color: #d8b4fe; margin-top: 2px;">وضع الرجل الغامض: مفعّل (دخولية ذهبية)</span>
 
-            <!-- الأصدقاء، المتابعون، الزوار -->
             <div class="stats-row-3">
-                <div class="stat-box">
-                    <span class="stat-num" id="statFriends">0</span>
-                    <span class="stat-lbl">الأصدقاء</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num" id="statFollowers">0</span>
-                    <span class="stat-lbl">المتابعون</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-num" id="statVisitors">0</span>
-                    <span class="stat-lbl">الزوار</span>
-                </div>
+                <div class="stat-box"><span class="stat-num" id="statFriends">0</span><span class="stat-lbl">الأصدقاء</span></div>
+                <div class="stat-box"><span class="stat-num" id="statFollowers">0</span><span class="stat-lbl">المتابعون</span></div>
+                <div class="stat-box"><span class="stat-num" id="statVisitors">0</span><span class="stat-lbl">الزوار</span></div>
             </div>
 
-            <!-- مستوى الداعم ومستوى المدعوم -->
             <div class="levels-row">
                 <div class="lvl-pill" id="wealthLevelPill">مستوى الداعم: Lv.1</div>
                 <div class="lvl-pill" id="charmLevelPill" style="color: #7dd3fc; border-color: rgba(125, 211, 252, 0.35);">مستوى المدعوم: Lv.1</div>
@@ -815,26 +802,35 @@
 
         <div class="wallet-card-dual">
             <div style="display:flex;flex-direction:column;gap:3px;">
-                <span style="font-size: 11px; color: #cccccc;">العملات الذهبية</span>
+                <span style="font-size: 11px; color: #cccccc;">العملات الذهبية (Coins)</span>
                 <span class="wallet-val" id="walletCoins">0</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:3px;border-inline-start:1px solid rgba(212,175,55,0.25);padding-inline-start:12px;">
-                <span style="font-size: 11px; color: #cccccc;">الألماس</span>
+                <span style="font-size: 11px; color: #cccccc;">الألماس (65% صافي)</span>
                 <span class="wallet-val" id="walletDiamonds" style="color: #7dd3fc;">0</span>
+                <span id="walletUsdVal" style="font-size: 10px; color: #4ade80; font-family: 'Montserrat', sans-serif;">$0.00 USD</span>
             </div>
         </div>
 
         <div class="menu-list">
+            <div class="menu-item" onclick="openModal('dailyTasksModal')">
+                <span style="color:#f3d078;">المهام اليومية (+100 كوينز + نقاط عائلة)</span>
+                <span style="color: #f3d078;">←</span>
+            </div>
+            <div class="menu-item" onclick="openModal('bannerReqModal')">
+                <span>رفع بنر إعلاني (مقاس 900×300 / هدايا الإدارة)</span>
+                <span style="color: #f3d078;">←</span>
+            </div>
             <div class="menu-item" onclick="openModal('bagModal')">
-                <span>مظهري والحقيبة (قبول وإعادة إهداء)</span>
+                <span>مظهري والحقيبة (قبول وإعادة إهداء بالـ ID)</span>
                 <span style="color: #f3d078;">←</span>
             </div>
             <div class="menu-item" onclick="openModal('walletModal')">
-                <span>المحفظة وسجل المعاملات المالية</span>
+                <span>المحفظة، السحب البنكي (IBAN)، والمتجر الخارجي</span>
                 <span style="color: #f3d078;">←</span>
             </div>
-            <div class="menu-item" onclick="openModal('agencyModal')">
-                <span>مركز الوكالة والعائلة</span>
+            <div class="menu-item" onclick="openModal('hostCenterModal')">
+                <span>مركز المضيف والوكالة (أرباح اليوم والشهر 10%)</span>
                 <span style="color: #f3d078;">←</span>
             </div>
             <div class="menu-item" onclick="openModal('editProfileModal')">
@@ -858,9 +854,9 @@
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             <span>المتجر</span>
         </button>
-        <button class="nav-item" id="nav-moments" onclick="switchTab('moments')">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
-            <span>لحظات</span>
+        <button class="nav-item" id="nav-families" onclick="switchTab('families')">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>العائلات</span>
         </button>
         <button class="nav-item" id="nav-messages" onclick="switchTab('messages')">
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -872,7 +868,8 @@
         </button>
     </nav>
 </div>
-<!-- نافذة فتح مجلس صوتي بصورة غلاف -->
+
+<!-- نافذة فتح مجلس صوتي (غرفة واحدة فقط لكل عضو) -->
 <div class="modal-overlay" id="createRoomModal" onclick="closeModalOnBg(event, 'createRoomModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -880,41 +877,89 @@
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('createRoomModal')">✕</button>
         </div>
         <input type="text" class="sheet-input" id="newRoomName" placeholder="اسم المجلس">
-        <select class="sheet-input" id="newRoomCat">
-            <option value="uae">تصنيف: الإمارات</option>
-            <option value="gulf">تصنيف: الخليج</option>
-            <option value="pk">تصنيف: جولات PK</option>
-            <option value="games">تصنيف: ألعاب</option>
+        <select class="sheet-input" id="newRoomContinent" onchange="populateRoomCountries()">
+            <option value="arab">القارة: الوطن العربي</option>
+            <option value="europe">القارة: أوروبا</option>
+            <option value="asia">القارة: آسيا</option>
+            <option value="america">القارة: أمريكا</option>
+            <option value="africa">القارة: أفريقيا</option>
         </select>
+        <select class="sheet-input" id="newRoomCountry"></select>
         <label class="menu-item" style="justify-content: center; border-style: dashed; border-color: #d4af37; color: #f3d078; font-size: 12px;">
             <span id="roomCoverLabel">اختيار صورة غلاف للمجلس</span>
             <input type="file" accept="image/*" style="display: none;" onchange="handleRoomCoverFile(event)">
         </label>
-        <button class="gold-action-btn" onclick="createNewRoom()">إنشاء وحفظ في السحابة</button>
+        <button class="gold-action-btn" onclick="createNewRoom()">إنشاء المجلس الآن</button>
     </div>
 </div>
 
-<!-- نافذة رفع ومعاينة البنر بالمقاس المفروض (900×300) -->
+<!-- نافذة تأسيس عائلة جديدة -->
+<div class="modal-overlay" id="createFamilyModal" onclick="closeModalOnBg(event, 'createFamilyModal')">
+    <div class="sheet-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="color: #f3d078; font-size: 15px;">تأسيس عائلة جديدة</h3>
+            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('createFamilyModal')">✕</button>
+        </div>
+        <input type="text" class="sheet-input" id="newFamilyName" placeholder="اسم العائلة">
+        <select class="sheet-input" id="newFamilyCountry">
+            <option value="الإمارات">الدولة: الإمارات</option>
+            <option value="السعودية">الدولة: السعودية</option>
+            <option value="الكويت">الدولة: الكويت</option>
+            <option value="قطر">الدولة: قطر</option>
+            <option value="البحرين">الدولة: البحرين</option>
+            <option value="عُمان">الدولة: عُمان</option>
+            <option value="مصر">الدولة: مصر</option>
+            <option value="الأردن">الدولة: الأردن</option>
+            <option value="العراق">الدولة: العراق</option>
+            <option value="المغرب">الدولة: المغرب</option>
+        </select>
+        <button class="gold-action-btn" onclick="createNewFamily()">تأسيس العائلة (تبدأ برتبة حديد)</button>
+    </div>
+</div>
+
+<!-- نافذة رفع ومعاينة البنر بالمقاس المفروض (900×300) مع إلزامية ID المعلن -->
 <div class="modal-overlay" id="bannerReqModal" onclick="closeModalOnBg(event, 'bannerReqModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h3 style="color: #f3d078; font-size: 15px;">رفع بنر إعلاني (مقاس 900×300)</h3>
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('bannerReqModal')">✕</button>
         </div>
-        <p id="bannerCostNote" style="font-size: 11px; color: #cccccc;">المقاس المعتمد: 900×300 بكسل (نسبة 3:1). الرسوم: 1,000 عملة ذهبية (أو مجاناً إذا لديك هدية بنر من الإدارة).</p>
+        <p id="bannerCostNote" style="font-size: 11px; color: #cccccc;">المقاس المفروض: 900×300 (نسبة 3:1). يشترط وجود ID المعلن في التصميم. الرسوم: 1,000 عملة (أو مجاناً بهدية الإدارة).</p>
         <label class="menu-item" style="justify-content: center; border-style: dashed; border-color: #d4af37; color: #f3d078; font-size: 12px;">
-            <span id="bannerFileLabel">رفع تصميم البنر للمعاينة</span>
+            <span id="bannerFileLabel">1. رفع التصميم للمعاينة بالمقاس</span>
             <input type="file" accept="image/*" style="display: none;" onchange="previewBannerDesign(event)">
         </label>
         <div class="banner-preview-frame" id="bannerPreviewBox">
-            <span>معاينة البنر بالمقاس المفروض ستظهر هنا</span>
+            <span>2. معاينة البنر بالمقاس المفروض ستظهر هنا</span>
         </div>
-        <input type="text" class="sheet-input" id="bannerTitleInput" placeholder="عنوان البنر أو رقم المجلس">
-        <button class="gold-action-btn" id="submitBannerBtn" onclick="submitBannerRequest()">إرسال للإدارة للموافقة</button>
+        <input type="text" class="sheet-input" id="bannerAdvertiserId" placeholder="3. رقم ID المعلن (إلزامي)">
+        <button class="gold-action-btn" onclick="submitBannerRequest()">4. إرسال للإدارة للمراجعة</button>
+    </div>
+</div>
+<!-- نافذة المهام اليومية (+100 كوينز + نقاط العائلة) -->
+<div class="modal-overlay" id="dailyTasksModal" onclick="closeModalOnBg(event, 'dailyTasksModal')">
+    <div class="sheet-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="color: #f3d078; font-size: 15px;">المهام اليومية (ترقية العائلة + كوينز)</h3>
+            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('dailyTasksModal')">✕</button>
+        </div>
+        <p style="font-size: 11px; color: #cccccc;">كوينز المهام حقيقية وتزيد من رتبة عائلتك (لا تُستخدم لدعم النفس في جولات PK).</p>
+        <div class="menu-item">
+            <div><div style="color:#f3d078;">تسجيل الدخول اليومي</div><div style="font-size:10.5px;color:#999;">+25 عملة ذهبية + 50 نقطة عائلة</div></div>
+            <button class="create-room-btn" onclick="claimDailyTask('login', 25)">استلام</button>
+        </div>
+        <div class="menu-item">
+            <div><div style="color:#f3d078;">التفاعل في المجالس الصوتية</div><div style="font-size:10.5px;color:#999;">+35 عملة ذهبية + 70 نقطة عائلة</div></div>
+            <button class="create-room-btn" onclick="claimDailyTask('voice', 35)">استلام</button>
+        </div>
+        <div class="menu-item">
+            <div><div style="color:#f3d078;">دعم الأصدقاء والمتابعة</div><div style="font-size:10.5px;color:#999;">+40 عملة ذهبية + 80 نقطة عائلة</div></div>
+            <button class="create-room-btn" onclick="claimDailyTask('social', 40)">استلام</button>
+        </div>
     </div>
 </div>
 
-<!-- نافذة خدمة العملاء الذكية (تبويبات سريعة + شات مباشر مع AI) -->
+<!-- نافذة خدمة العملاء AI -->
 <div class="modal-overlay" id="aiModal" onclick="closeModalOnBg(event, 'aiModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
@@ -923,13 +968,13 @@
         </div>
         <div class="category-tabs" style="padding: 2px 0;">
             <button class="cat-pill active" onclick="showAiFaq('login', this)">التسجيل والدخول</button>
-            <button class="cat-pill" onclick="showAiFaq('wallet', this)">الشحن والمحفظة</button>
-            <button class="cat-pill" onclick="showAiFaq('banner', this)">البنرات والهدايا</button>
+            <button class="cat-pill" onclick="showAiFaq('wallet', this)">الشحن والـ 65%</button>
+            <button class="cat-pill" onclick="showAiFaq('banner', this)">البنرات والكأس</button>
             <button class="cat-pill" onclick="showAiFaq('ban', this)">الحظر والإنذارات</button>
         </div>
         <div id="aiFaqList" style="display: flex; flex-direction: column; gap: 6px; font-size: 11.5px;"></div>
         <div id="aiReplyBox" style="background: #1b1812; padding: 10px 12px; border-radius: 12px; font-size: 12px; color: #f3d078; border: 1px solid rgba(212, 175, 55, 0.3);">
-            اختر من الأسئلة أعلاه، أو اكتب مشكلتك مباشرة في الخانة بالأسفل للتواصل مع AECHAT AI.
+            اختر من التبويبات أعلاه أو اكتب سؤالك مباشرة للذكاء الاصطناعي.
         </div>
         <div style="display: flex; gap: 6px;">
             <input type="text" class="sheet-input" id="aiQuestionInput" placeholder="اكتب رسالتك مباشرة للذكاء الاصطناعي...">
@@ -938,91 +983,91 @@
     </div>
 </div>
 
-<!-- نافذة مظهري والحقيبة (قبول وإعادة إهداء بالـ ID) -->
+<!-- نافذة المحفظة الكاملة، العروض، السحب البنكي (IBAN)، والمتجر الخارجي -->
+<div class="modal-overlay" id="walletModal" onclick="closeModalOnBg(event, 'walletModal')">
+    <div class="sheet-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="color: #f3d078; font-size: 15px;">المحفظة الملكية (1,000 كوينز = $1)</h3>
+            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('walletModal')">✕</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+            <button class="menu-item" style="justify-content: center; flex-direction: column; gap: 2px;" onclick="rechargeCoinsCloud(1000, '$1.00')">
+                <span style="color: #f3d078; font-weight: 800;">1,000 عملة</span>
+                <span style="font-size: 10px; color: #999;">$1.00 (4 AED)</span>
+            </button>
+            <button class="menu-item" style="justify-content: center; flex-direction: column; gap: 2px;" onclick="rechargeCoinsCloud(5000, '$5.00')">
+                <span style="color: #f3d078; font-weight: 800;">5,000 عملة</span>
+                <span style="font-size: 10px; color: #999;">$5.00 (18.5 AED)</span>
+            </button>
+        </div>
+        <div style="font-size: 12px; color: #f3d078; margin-top: 4px;">بيانات السحب البنكي (1,000 ألماسة = $1.00 صافي):</div>
+        <input type="text" class="sheet-input" id="bankFullName" placeholder="الاسم الكامل لصاحب الحساب البنكي">
+        <input type="text" class="sheet-input" id="bankIbanInput" placeholder="رقم الآيبان البنكي (IBAN)">
+        <input type="tel" class="sheet-input" id="bankPhoneInput" placeholder="رقم الموبايل الموثق للحساب">
+        <button class="gold-action-btn" onclick="saveBankDetails()">حفظ بيانات السحب وطلب التحويل</button>
+        <div id="txHistoryList" style="display: flex; flex-direction: column; gap: 5px; max-height: 110px; overflow-y: auto; font-size: 11px;"></div>
+    </div>
+</div>
+
+<!-- نافذة مظهري والحقيبة، مركز المضيف والوكالة، الرسائل، وتعديل البروفايل -->
 <div class="modal-overlay" id="bagModal" onclick="closeModalOnBg(event, 'bagModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="color: #f3d078; font-size: 15px;">مظهري والحقيبة</h3>
+            <h3 style="color: #f3d078; font-size: 15px;">مظهري والحقيبة (قبول وإعادة إهداء)</h3>
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('bagModal')">✕</button>
         </div>
         <div class="category-tabs" style="padding: 2px 0;">
             <button class="cat-pill active" onclick="renderBagCategory('frames', this)">الإطارات</button>
             <button class="cat-pill" onclick="renderBagCategory('entries', this)">الدخوليات</button>
             <button class="cat-pill" onclick="renderBagCategory('bubbles', this)">الفقاعات</button>
-            <button class="cat-pill" onclick="renderBagCategory('gifts', this)">الهدايا المستلمة</button>
+            <button class="cat-pill" onclick="renderBagCategory('gifts', this)">الجوائز والهدايا</button>
         </div>
         <div id="bagItemsList" style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;"></div>
     </div>
 </div>
 
-<!-- نافذة طلبات الصداقة -->
+<div class="modal-overlay" id="hostCenterModal" onclick="closeModalOnBg(event, 'hostCenterModal')">
+    <div class="sheet-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="color: #f3d078; font-size: 15px;">مركز المضيف والوكالة (نسبة 65% + 10%)</h3>
+            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('hostCenterModal')">✕</button>
+        </div>
+        <div class="wallet-card-dual" style="margin: 0;">
+            <div style="display:flex;flex-direction:column;"><span style="font-size:10px;color:#ccc;">ألماس المضيف (65%)</span><span class="wallet-val" id="hostDiamondsStat">0</span></div>
+            <div style="display:flex;flex-direction:column;"><span style="font-size:10px;color:#ccc;">حالة الوكالة</span><span style="font-size:12px;color:#4ade80;font-weight:700;" id="hostAgencyStatus">مستقل</span></div>
+        </div>
+        <input type="text" class="sheet-input" id="joinAgencyIdInput" placeholder="أدخل رقم ID الوكالة للانضمام">
+        <button class="gold-action-btn" onclick="requestJoinAgency()">ربط الحساب بالوكالة</button>
+    </div>
+</div>
+
 <div class="modal-overlay" id="friendReqModal" onclick="closeModalOnBg(event, 'friendReqModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h3 style="color: #f3d078; font-size: 15px;">طلبات الصداقة</h3>
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('friendReqModal')">✕</button>
         </div>
-        <div id="friendReqList" style="display: flex; flex-direction: column; gap: 8px;"></div>
+        <div id="friendReqList" style="font-size: 12px; color: #888; text-align: center; padding: 12px;">لا توجد طلبات صداقة معلقة حالياً</div>
     </div>
 </div>
 
-<!-- نافذة فريق AECHAT -->
 <div class="modal-overlay" id="teamMsgModal" onclick="closeModalOnBg(event, 'teamMsgModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
             <h3 style="color: #f3d078; font-size: 15px;">فريق AECHAT الرسمي</h3>
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('teamMsgModal')">✕</button>
         </div>
-        <div class="menu-item" style="flex-direction: column; align-items: flex-start; gap: 4px;">
-            <span style="color: #f3d078;">رسالة ترحيب الإدارة</span>
-            <p style="font-size: 11.5px; color: #cccccc; font-weight: 400;">مرحباً بك في AECHAT. يمكنك متابعة فعاليات كأس الروم كل خميس وهدايا الإدارة من هنا.</p>
-        </div>
+        <div id="teamMessagesList" style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;"></div>
     </div>
 </div>
 
-<!-- نافذة إشعارات الأنظمة والوكالات -->
 <div class="modal-overlay" id="systemAlertModal" onclick="closeModalOnBg(event, 'systemAlertModal')">
     <div class="sheet-box">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="color: #f3d078; font-size: 15px;">إشعارات الأنظمة والوكالات</h3>
+            <h3 style="color: #f3d078; font-size: 15px;">إشعارات الأنظمة والتنبيهات</h3>
             <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('systemAlertModal')">✕</button>
         </div>
-        <div id="systemAlertsList" style="display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: #cccccc;">
-            <div class="menu-item"><span>لا توجد دعوات وكالة أو تنبيهات مخالفة حالياً.</span></div>
-        </div>
-    </div>
-</div>
-
-<!-- نافذة المحفظة ومركز الوكالة وتعديل البروفايل -->
-<div class="modal-overlay" id="walletModal" onclick="closeModalOnBg(event, 'walletModal')">
-    <div class="sheet-box">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="color: #f3d078; font-size: 15px;">محفظة AECHAT الملكية</h3>
-            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('walletModal')">✕</button>
-        </div>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-            <button class="menu-item" style="justify-content: center; flex-direction: column; gap: 2px;" onclick="rechargeCoinsCloud(500, '10 AED')">
-                <span style="color: #f3d078; font-weight: 800;">500 عملة</span>
-                <span style="font-size: 10px; color: #999;">10 AED</span>
-            </button>
-            <button class="menu-item" style="justify-content: center; flex-direction: column; gap: 2px;" onclick="rechargeCoinsCloud(2500, '45 AED')">
-                <span style="color: #f3d078; font-weight: 800;">2,500 عملة</span>
-                <span style="font-size: 10px; color: #999;">45 AED</span>
-            </button>
-        </div>
-        <div id="txHistoryList" style="display: flex; flex-direction: column; gap: 6px; max-height: 140px; overflow-y: auto; font-size: 11px;"></div>
-    </div>
-</div>
-
-<div class="modal-overlay" id="agencyModal" onclick="closeModalOnBg(event, 'agencyModal')">
-    <div class="sheet-box">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <h3 style="color: #f3d078; font-size: 15px;">مركز الوكالة والعائلة</h3>
-            <button class="icon-btn" style="width: 30px; height: 30px; color: #f3d078;" onclick="closeModal('agencyModal')">✕</button>
-        </div>
-        <p style="font-size: 12px; color: #cccccc;">للاشتراك في وكالة مضيفين معتمدة أو الانضمام لعائلة، أدخل رقم ID الوكالة أو العائلة:</p>
-        <input type="text" class="sheet-input" id="joinAgencyIdInput" placeholder="أدخل رقم ID الوكالة أو العائلة">
-        <button class="gold-action-btn" onclick="requestJoinAgency()">إرسال طلب الانضمام</button>
+        <div class="menu-item"><span>حسابك موثق ونظيف من أي مخالفات أو إنذارات.</span></div>
     </div>
 </div>
 
@@ -1037,7 +1082,7 @@
             <span id="avatarUploadLabel">اختيار صورة شخصية من الجهاز</span>
             <input type="file" accept="image/*" style="display: none;" onchange="previewAvatarUpload(event)">
         </label>
-        <button class="gold-action-btn" onclick="saveProfileChanges()">حفظ وتثبيت في قاعدة البيانات</button>
+        <button class="gold-action-btn" onclick="saveProfileChanges()">حفظ وتثبيت في السحابة</button>
     </div>
 </div>
 
@@ -1046,6 +1091,21 @@
     fontLink.rel = 'stylesheet';
     fontLink.href = 'https://fonts.googleapis.' + 'com/css2?family=Cairo:wght@500;700;800&family=Montserrat:wght@600;800&display=swap';
     document.head.appendChild(fontLink);
+
+    const worldData = {
+        arab: ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان', 'مصر', 'الأردن', 'العراق', 'سوريا', 'لبنان', 'فلسطين', 'اليمن', 'المغرب', 'الجزائر', 'تونس', 'ليبيا', 'السودان'],
+        europe: ['بريطانيا', 'فرنسا', 'ألمانيا', 'إيطاليا', 'إسبانيا', 'هولندا', 'السويد', 'سويسرا', 'تركيا', 'روسيا'],
+        asia: ['اليابان', 'كوريا الجنوبية', 'الصين', 'الهند', 'باكستان', 'إندونيسيا', 'ماليزيا', 'الفلبين', 'تايلاند'],
+        america: ['الولايات المتحدة', 'كندا', 'البرازيل', 'الأرجنتين', 'المكسيك', 'كولومبيا'],
+        africa: ['نيجيريا', 'جنوب أفريقيا', 'كينيا', 'إثيوبيا', 'غانا', 'السنغال']
+    };
+
+    function populateRoomCountries() {
+        const cont = document.getElementById('newRoomContinent').value;
+        const cSelect = document.getElementById('newRoomCountry');
+        cSelect.innerHTML = (worldData[cont] || []).map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+    populateRoomCountries();
 
     function loadScript(url) {
         return new Promise((resolve, reject) => {
@@ -1062,9 +1122,6 @@
     let auth = null;
     let currentUserData = null;
     let allRooms = [];
-    let adminBanners = [];
-    let memberBanners = [];
-    let adminBannerIdx = 0;
     let memberBannerIdx = 0;
 
     Promise.all([
@@ -1094,10 +1151,10 @@
             await initCloudUser(user);
             listenToRooms();
             listenToBanners();
+            listenToFamilies();
             listenToTransactions(user.uid);
         });
     });
-
     function calcProgressiveLevel(points) {
         let lvl = 1;
         let threshold = 500;
@@ -1122,20 +1179,20 @@
                 email: user.email || '',
                 photo: user.photoURL || '',
                 coins: 200,
+                taskCoins: 0,
                 diamonds: 0,
                 supportSent: 0,
                 supportReceived: 0,
-                vipLevel: 0,
                 activeFrame: '',
                 mysteryMode: false,
                 freeBanners: 0,
+                familyId: '',
+                agencyId: '',
                 friendsCount: 0,
                 followersCount: 0,
                 visitorsCount: 1,
-                bagItems: [
-                    { id: 'welcome_frame', name: 'إطار الترحيب الملكي', type: 'frames', status: 'accepted' }
-                ],
-                friendRequests: [],
+                bagItems: [{ id: 'welcome_frame', name: 'إطار الترحيب الملكي', type: 'frames', status: 'accepted' }],
+                teamMessages: [{ title: 'رسالة ترحيب الإدارة', body: 'أهلاً بك في AECHAT. نسبة المضيفين 65% وكأس الروم يوزع كل خميس أوتوماتيكياً.', ts: Date.now() }],
                 createdAt: Date.now()
             };
             await userRef.set(newProfile);
@@ -1145,6 +1202,7 @@
         }
         renderUserProfile();
     }
+
     function renderUserProfile() {
         if (!currentUserData) return;
         const hName = document.getElementById('headerName');
@@ -1154,21 +1212,25 @@
         hName.style.color = currentUserData.nameColor || '#ffffff';
         pName.style.color = currentUserData.nameColor || '#ffffff';
 
+        const totalCoins = (currentUserData.coins || 0) + (currentUserData.taskCoins || 0);
+        const diamonds = currentUserData.diamonds || 0;
+        const usdVal = (diamonds / 1000).toFixed(2);
+
         document.getElementById('headerId').textContent = 'ID: ' + currentUserData.id;
         document.getElementById('profileId').textContent = 'ID: ' + currentUserData.id;
-        document.getElementById('headerCoins').textContent = (currentUserData.coins || 0).toLocaleString();
-        document.getElementById('storeCoins').textContent = (currentUserData.coins || 0).toLocaleString();
-        document.getElementById('walletCoins').textContent = (currentUserData.coins || 0).toLocaleString();
-        document.getElementById('walletDiamonds').textContent = (currentUserData.diamonds || 0).toLocaleString();
+        document.getElementById('headerCoins').textContent = totalCoins.toLocaleString();
+        document.getElementById('storeCoins').textContent = totalCoins.toLocaleString();
+        document.getElementById('walletCoins').textContent = totalCoins.toLocaleString();
+        document.getElementById('walletDiamonds').textContent = diamonds.toLocaleString();
+        document.getElementById('hostDiamondsStat').textContent = diamonds.toLocaleString();
+        document.getElementById('walletUsdVal').textContent = `$${usdVal} USD`;
 
         document.getElementById('statFriends').textContent = currentUserData.friendsCount || 0;
         document.getElementById('statFollowers').textContent = currentUserData.followersCount || 0;
         document.getElementById('statVisitors').textContent = currentUserData.visitorsCount || 1;
 
-        const wLvl = calcProgressiveLevel(currentUserData.supportSent || 0);
-        const cLvl = calcProgressiveLevel(currentUserData.supportReceived || 0);
-        document.getElementById('wealthLevelPill').textContent = `مستوى الداعم: Lv.${wLvl}`;
-        document.getElementById('charmLevelPill').textContent = `مستوى المدعوم: Lv.${cLvl}`;
+        document.getElementById('wealthLevelPill').textContent = `مستوى الداعم: Lv.${calcProgressiveLevel(currentUserData.supportSent || 0)}`;
+        document.getElementById('charmLevelPill').textContent = `مستوى المدعوم: Lv.${calcProgressiveLevel(currentUserData.supportReceived || 0)}`;
 
         const firstChar = currentUserData.name ? currentUserData.name.charAt(0).toUpperCase() : 'A';
         const avatarHtml = currentUserData.photo ? `<img src="${currentUserData.photo}" alt="Avatar">` : firstChar;
@@ -1179,15 +1241,45 @@
         document.getElementById('headerAvatarRing').classList.toggle('vip-frame', isVipFrame);
         document.getElementById('profileAvatarRing').classList.toggle('vip-frame', isVipFrame);
         document.getElementById('mysteryStatusBadge').style.display = currentUserData.mysteryMode ? 'inline-block' : 'none';
+        document.getElementById('hostAgencyStatus').textContent = currentUserData.agencyId ? `وكالة ID: ${currentUserData.agencyId}` : 'مضيف مستقل';
 
         if ((currentUserData.freeBanners || 0) > 0) {
             document.getElementById('bannerCostNote').innerHTML = `لديك <strong style="color:#4ade80;">${currentUserData.freeBanners} هدية بنر مجانية</strong> من الإدارة! سيتم النشر بدون خصم عملات.`;
         }
+
+        const msgs = currentUserData.teamMessages || [];
+        document.getElementById('teamMessagesList').innerHTML = msgs.map(m => `
+            <div class="menu-item" style="flex-direction:column;align-items:flex-start;gap:4px;">
+                <span style="color:#f3d078;">${m.title}</span>
+                <p style="font-size:11.5px;color:#ccc;font-weight:400;">${m.body}</p>
+            </div>`).join('');
+    }
+    function selectContinent(cont, btnEl) {
+        document.querySelectorAll('#continentTabs .cat-pill').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        const subWrap = document.getElementById('countrySubTabs');
+        if (cont === 'all') {
+            subWrap.style.display = 'none';
+            renderSplitRooms(allRooms);
+            return;
+        }
+        const countries = worldData[cont] || [];
+        subWrap.style.display = 'flex';
+        subWrap.innerHTML = `<button class="cat-pill active" onclick="filterByCountry('all', '${cont}', this)">الكل</button>` +
+            countries.map(c => `<button class="cat-pill" onclick="filterByCountry('${c}', '${cont}', this)">${c}</button>`).join('');
+        renderSplitRooms(allRooms.filter(r => r.continent === cont));
+    }
+
+    function filterByCountry(country, cont, btnEl) {
+        document.querySelectorAll('#countrySubTabs .cat-pill').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        const filtered = (country === 'all') ? allRooms.filter(r => r.continent === cont) : allRooms.filter(r => r.country === country);
+        renderSplitRooms(filtered);
     }
 
     function listenToRooms() {
         db.collection('rooms').orderBy('createdAt', 'desc').onSnapshot((snap) => {
-            allRooms = snap.docs.map(d => ({ docId: d.id, ...d.data() }));
+            allRooms = snap.docs.map(d => ({ docId: d.id, ...d.data() })).filter(r => r.isActive !== false);
             renderSplitRooms(allRooms);
         });
     }
@@ -1196,9 +1288,8 @@
         return `
             <div class="room-card-3" onclick="openRoomPage('${r.docId}', '${r.title}')">
                 <div class="room-cover-box">
-                    <span class="room-badge-top">${r.tag || 'مباشر'}</span>
+                    <span class="room-badge-top">${r.country || 'مباشر'}</span>
                     ${r.coverUrl ? `<img src="${r.coverUrl}" alt="Room">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:#f3d078;font-weight:800;font-size:20px;">${r.title.charAt(0)}</div>`}
-                    <div class="room-wave-mini"><span></span><span></span><span></span></div>
                 </div>
                 <div class="room-meta-3">
                     <div class="room-title-3">${r.title}</div>
@@ -1218,83 +1309,9 @@
             bottomGrid.innerHTML = '';
             return;
         }
-        const firstSix = list.slice(0, 6);
-        const restRooms = list.slice(6);
-        topGrid.innerHTML = firstSix.map(buildRoomCardHtml).join('');
-        bottomGrid.innerHTML = restRooms.map(buildRoomCardHtml).join('');
+        topGrid.innerHTML = list.slice(0, 6).map(buildRoomCardHtml).join('');
+        bottomGrid.innerHTML = list.slice(6).map(buildRoomCardHtml).join('');
     }
-    function filterRooms(cat, btnEl) {
-        document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-        const filtered = (cat === 'all') ? allRooms : allRooms.filter(r => r.cat === cat);
-        renderSplitRooms(filtered);
-    }
-
-    function listenToBanners() {
-        db.collection('banners').orderBy('createdAt', 'desc').onSnapshot((snap) => {
-            const allB = snap.docs.map(d => d.data());
-            const mWrap = document.getElementById('memberBannerSlides');
-            const mDots = document.getElementById('memberBannerDots');
-            let slidesHtml = `
-                <div class="banner-slide">
-                    <div>
-                        <span style="font-size:10px;color:#f3d078;background:rgba(0,0,0,0.6);padding:2px 8px;border-radius:6px;border:1px solid #d4af37;">مساحة الأعضاء VIP</span>
-                        <h3 style="font-size:13px;color:#f3d078;margin-top:4px;">اعرض مجلسك أو تهنئتك هنا</h3>
-                        <p style="font-size:10px;color:#ccc;">مقاس معتمد (900×300) — مجاناً لهدايا الإدارة أو بالكوينز</p>
-                    </div>
-                    <button class="banner-req-btn" onclick="openModal('bannerReqModal')">رفع بنر</button>
-                </div>`;
-            let count = 1;
-            allB.forEach(b => {
-                if (b.status === 'approved' || b.type === 'هدية من الإدارة') {
-                    count++;
-                    slidesHtml += `
-                        <div class="banner-slide">
-                            ${b.imageUrl ? `<img src="${b.imageUrl}" alt="Banner">` : ''}
-                            <div style="position:relative;z-index:2;background:rgba(0,0,0,0.55);padding:6px 10px;border-radius:10px;">
-                                <span style="font-size:9.5px;color:#f3d078;">${b.type || 'بنر عضو'}</span>
-                                <h3 style="font-size:13px;color:#ffffff;">${b.title}</h3>
-                            </div>
-                            <button class="banner-req-btn" style="position:relative;z-index:2;" onclick="openModal('bannerReqModal')">رفع بنر</button>
-                        </div>`;
-                }
-            });
-            mWrap.innerHTML = slidesHtml;
-            mDots.innerHTML = Array.from({ length: count }, (_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
-        });
-    }
-
-    setInterval(() => {
-        const slides = document.getElementById('memberBannerSlides');
-        const dots = document.getElementById('memberBannerDots');
-        if (!slides || slides.children.length <= 1) return;
-        memberBannerIdx = (memberBannerIdx + 1) % slides.children.length;
-        slides.style.transform = `translateX(${memberBannerIdx * 100}%)`;
-        if (dots) {
-            Array.from(dots.children).forEach((d, idx) => d.classList.toggle('active', idx === memberBannerIdx));
-        }
-    }, 4000);
-
-    function compressImageFile(file, maxW, maxH, callback) {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-            const img = new Image();
-            img.onload = () => {
-                const canvas = document.createElement('canvas');
-                let w = img.width;
-                let h = img.height;
-                if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-                if (maxH && h > maxH) { h = maxH; }
-                canvas.width = w;
-                canvas.height = h;
-                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                callback(canvas.toDataURL('image/jpeg', 0.72));
-            };
-            img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-
     let pendingRoomCover = '';
     function handleRoomCoverFile(e) {
         const file = e.target.files[0];
@@ -1306,17 +1323,24 @@
     }
 
     async function createNewRoom() {
+        const myExisting = allRooms.find(r => r.hostUid === currentUserData.uid && r.isActive !== false);
+        if (myExisting) {
+            showToast('لديك مجلس مفتوح بالفعل؛ لا يمكن فتح أكثر من مجلس');
+            return;
+        }
         const title = document.getElementById('newRoomName').value.trim();
-        const cat = document.getElementById('newRoomCat').value;
+        const cont = document.getElementById('newRoomContinent').value;
+        const country = document.getElementById('newRoomCountry').value;
         if (!title) { showToast('يرجى كتابة اسم المجلس'); return; }
-        const tags = { uae: 'الإمارات', gulf: 'الخليج', pk: 'جولات PK', games: 'ألعاب' };
-        await db.collection('rooms').add({
+
+        const docRef = await db.collection('rooms').add({
             title: title,
-            cat: cat,
-            tag: tags[cat],
+            continent: cont,
+            country: country,
             coverUrl: pendingRoomCover,
             hostUid: currentUserData.uid,
             hostName: currentUserData.name,
+            isActive: true,
             count: 1,
             createdAt: Date.now()
         });
@@ -1324,26 +1348,73 @@
         pendingRoomCover = '';
         document.getElementById('roomCoverLabel').textContent = 'اختيار صورة غلاف للمجلس';
         closeModal('createRoomModal');
-        showToast('تم فتح المجلس وظهوره في الشبكة الثلاثية');
+        showToast('تم فتح مجلسك الصوتي بنجاح');
+        localStorage.setItem('activeRoomId', docRef.id);
     }
+
+    function listenToBanners() {
+        db.collection('banners').orderBy('createdAt', 'desc').onSnapshot((snap) => {
+            const approvedB = snap.docs.map(d => d.data()).filter(b => b.status === 'approved' || b.type === 'هدية من الإدارة');
+            const mWrap = document.getElementById('memberBannerSlides');
+            const mDots = document.getElementById('memberBannerDots');
+            let baseSlides = approvedB.length ? approvedB : [{ title: 'مساحة إعلانات كبار الشخصيات VIP', type: 'مساحة التميز', advertiserId: 'AECHAT' }];
+            let loopSlides = baseSlides.length > 1 ? [...baseSlides, baseSlides[0]] : baseSlides;
+
+            mWrap.innerHTML = loopSlides.map(b => `
+                <div class="banner-slide">
+                    ${b.imageUrl ? `<img src="${b.imageUrl}" alt="Banner">` : ''}
+                    <div style="position:relative;z-index:2;background:rgba(0,0,0,0.62);padding:5px 10px;border-radius:9px;">
+                        <span style="font-size:9.5px;color:#f3d078;">${b.type || 'إعلان VIP'} • ID: ${b.advertiserId || ''}</span>
+                        <h3 style="font-size:12.5px;color:#ffffff;">${b.title || ''}</h3>
+                    </div>
+                </div>`).join('');
+            mDots.innerHTML = baseSlides.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('');
+            memberBannerIdx = 0;
+            mWrap.style.transition = 'none';
+            mWrap.style.transform = 'translateX(0%)';
+        });
+    }
+
+    setInterval(() => {
+        const slides = document.getElementById('memberBannerSlides');
+        const dots = document.getElementById('memberBannerDots');
+        if (!slides || slides.children.length <= 1) return;
+        const realCount = dots ? dots.children.length : slides.children.length - 1;
+        memberBannerIdx++;
+        slides.style.transition = 'transform 0.55s ease-in-out';
+        slides.style.transform = `translateX(${memberBannerIdx * 100}%)`;
+        if (dots) {
+            const activeDot = memberBannerIdx % realCount;
+            Array.from(dots.children).forEach((d, idx) => d.classList.toggle('active', idx === activeDot));
+        }
+        if (memberBannerIdx >= realCount) {
+            setTimeout(() => {
+                slides.style.transition = 'none';
+                memberBannerIdx = 0;
+                slides.style.transform = 'translateX(0%)';
+            }, 560);
+        }
+    }, 3800);
 
     let pendingBannerImg = '';
     function previewBannerDesign(e) {
         const file = e.target.files[0];
         if (!file) return;
-        compressImageFile(file, 600, 200, (compressed) => {
+        compressImageFile(file, 900, 300, (compressed) => {
             pendingBannerImg = compressed;
-            document.getElementById('bannerFileLabel').textContent = 'تم ضبط المقاس (3:1) للمعاينة ✓';
+            document.getElementById('bannerFileLabel').textContent = 'تم ضبط المقاس (900×300) للمعاينة ✓';
             document.getElementById('bannerPreviewBox').innerHTML = `<img src="${compressed}" alt="Preview">`;
         });
     }
 
     async function submitBannerRequest() {
-        const title = document.getElementById('bannerTitleInput').value.trim();
-        if (!title && !pendingBannerImg) { showToast('يرجى رفع تصميم البنر أو كتابة العنوان'); return; }
+        const advId = document.getElementById('bannerAdvertiserId').value.trim();
+        if (!advId) { showToast('إلزامي: يرجى إدخال رقم ID المعلن'); return; }
+        if (!pendingBannerImg) { showToast('يرجى رفع صورة التصميم أولاً'); return; }
+
         const hasGift = (currentUserData.freeBanners || 0) > 0;
-        if (!hasGift && currentUserData.coins < 1000) {
-            showToast('رصيدك أقل من 1,000 عملة');
+        if (!hasGift && (currentUserData.coins || 0) < 1000) {
+            showToast('رصيدك أقل من 1,000 عملة ذهبية');
             return;
         }
         if (hasGift) {
@@ -1352,15 +1423,11 @@
         } else {
             currentUserData.coins -= 1000;
             await db.collection('users').doc(currentUserData.uid).update({ coins: currentUserData.coins });
-            await db.collection('transactions').add({
-                uid: currentUserData.uid,
-                amount: -1000,
-                note: 'طلب عرض بنر إعلاني',
-                ts: Date.now()
-            });
+            await db.collection('transactions').add({ uid: currentUserData.uid, amount: -1000, note: 'طلب عرض بنر إعلاني', ts: Date.now() });
         }
         await db.collection('banners').add({
-            title: title || 'مجلس مميز',
+            title: 'إعلان VIP',
+            advertiserId: advId,
             imageUrl: pendingBannerImg,
             type: hasGift ? 'هدية من الإدارة' : 'بنر عضو VIP',
             status: 'approved',
@@ -1368,10 +1435,134 @@
             createdAt: Date.now()
         });
         pendingBannerImg = '';
-        document.getElementById('bannerTitleInput').value = '';
+        document.getElementById('bannerAdvertiserId').value = '';
         renderUserProfile();
         closeModal('bannerReqModal');
-        showToast(hasGift ? 'تم نشر بنر هدية الإدارة مجاناً' : 'تم إرسال ونشر البنر بنجاح');
+        showToast('تم إرسال ونشر البنر بالتتابع في الشاشة الرئيسية');
+    }
+    function compressImageFile(file, maxW, maxH, callback) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                let w = img.width, h = img.height;
+                if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+                if (maxH && h > maxH) { h = maxH; }
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                callback(canvas.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function getFamilyTierName(pts) {
+        if (pts >= 50000) return 'ألماس';
+        if (pts >= 20000) return 'ذهب';
+        if (pts >= 8000) return 'فضة';
+        if (pts >= 2000) return 'برونز';
+        return 'حديد';
+    }
+
+    function listenToFamilies() {
+        db.collection('families').orderBy('points', 'desc').onSnapshot((snap) => {
+            const box = document.getElementById('familiesListContainer');
+            const fams = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            box.innerHTML = fams.length ? fams.map((f, idx) => `
+                <div class="trend-card">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                        <span class="rank-num">${idx + 1}</span>
+                        <div>
+                            <div style="font-size:13px;font-weight:700;color:#fff;">${f.name}</div>
+                            <div style="font-size:10px;color:#999;">${f.country || 'الإمارات'} • النقاط: ${(f.points || 0).toLocaleString()}</div>
+                        </div>
+                    </div>
+                    <span class="family-tier-badge">${getFamilyTierName(f.points || 0)}</span>
+                </div>`).join('') : '<div style="text-align:center;color:#888;font-size:12px;padding:16px;">لا توجد عائلات مسجلة بعد</div>';
+        });
+    }
+
+    async function createNewFamily() {
+        const name = document.getElementById('newFamilyName').value.trim();
+        const country = document.getElementById('newFamilyCountry').value;
+        if (!name) { showToast('يرجى إدخال اسم العائلة'); return; }
+        const ref = await db.collection('families').add({
+            name: name,
+            country: country,
+            leaderUid: currentUserData.uid,
+            points: 0,
+            createdAt: Date.now()
+        });
+        await db.collection('users').doc(currentUserData.uid).update({ familyId: ref.id });
+        currentUserData.familyId = ref.id;
+        document.getElementById('newFamilyName').value = '';
+        closeModal('createFamilyModal');
+        showToast('تم تأسيس العائلة برتبة حديد بنجاح');
+    }
+
+    async function switchFamilySub(type, btnEl) {
+        btnEl.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+        const famDiv = document.getElementById('sub-families');
+        const trendDiv = document.getElementById('sub-trend-list');
+        if (type === 'families') {
+            famDiv.style.display = 'flex';
+            trendDiv.style.display = 'none';
+            return;
+        }
+        famDiv.style.display = 'none';
+        trendDiv.style.display = 'flex';
+        trendDiv.innerHTML = '<div style="text-align:center;color:#888;font-size:12px;padding:14px;">جاري تحميل أقوى 20...</div>';
+
+        if (type === 'rooms') {
+            const topR = [...allRooms].sort((a, b) => (b.weeklySupport || 0) - (a.weeklySupport || 0)).slice(0, 20);
+            trendDiv.innerHTML = topR.map((r, i) => `
+                <div class="trend-card">
+                    <div style="display:flex;align-items:center;gap:9px;">
+                        <span class="rank-num">${i + 1}</span>
+                        <div><div style="font-size:12.5px;font-weight:700;">${r.title}</div><div style="font-size:10px;color:#999;">المالك: ${r.hostName}</div></div>
+                    </div>
+                    <span style="color:#f3d078;font-family:'Montserrat',sans-serif;font-size:12px;">${(r.weeklySupport || 0).toLocaleString()}</span>
+                </div>`).join('') || '<div style="text-align:center;color:#888;padding:14px;">لا توجد بيانات ترند غرف بعد</div>';
+            return;
+        }
+
+        const field = (type === 'receivers') ? 'supportReceived' : 'supportSent';
+        const snap = await db.collection('users').orderBy(field, 'desc').limit(20).get();
+        const usersList = snap.docs.map(d => d.data());
+        trendDiv.innerHTML = usersList.map((u, i) => `
+            <div class="trend-card">
+                <div style="display:flex;align-items:center;gap:9px;">
+                    <span class="rank-num">${i + 1}</span>
+                    <div><div style="font-size:12.5px;font-weight:700;">${u.name}</div><div style="font-size:10px;color:#999;">ID: ${u.id}</div></div>
+                </div>
+                <span style="color:#f3d078;font-family:'Montserrat',sans-serif;font-size:12px;">${(u[field] || 0).toLocaleString()}</span>
+            </div>`).join('');
+    }
+
+    async function claimDailyTask(taskKey, rewardCoins) {
+        const today = new Date().toISOString().slice(0, 10);
+        const claimed = currentUserData.claimedTasks || {};
+        if (claimed[taskKey] === today) {
+            showToast('تم استلام مكافأة هذه المهمة اليوم بالفعل');
+            return;
+        }
+        claimed[taskKey] = today;
+        const newTaskCoins = (currentUserData.taskCoins || 0) + rewardCoins;
+        await db.collection('users').doc(currentUserData.uid).update({ taskCoins: newTaskCoins, claimedTasks: claimed });
+        await db.collection('transactions').add({ uid: currentUserData.uid, amount: rewardCoins, note: `مكافأة مهمة يومية (${taskKey})`, ts: Date.now() });
+
+        if (currentUserData.familyId) {
+            await db.collection('families').doc(currentUserData.familyId).update({
+                points: firebase.firestore.FieldValue.increment(rewardCoins * 2)
+            });
+        }
+        currentUserData.taskCoins = newTaskCoins;
+        currentUserData.claimedTasks = claimed;
+        renderUserProfile();
+        showToast(`تمت إضافة +${rewardCoins} عملة ذهبية ورفع نقاط العائلة`);
     }
     function renderBagCategory(catType, btnEl) {
         if (btnEl) {
@@ -1427,11 +1618,12 @@
     }
 
     async function buyStoreItem(code, itemName, itemType, price) {
-        if (currentUserData.coins < price) { showToast('الرصيد غير كافٍ'); return; }
-        const newCoins = currentUserData.coins - price;
+        const total = (currentUserData.coins || 0) + (currentUserData.taskCoins || 0);
+        if (total < price) { showToast('الرصيد غير كافٍ'); return; }
+        const newCoins = total - price;
         const newSent = (currentUserData.supportSent || 0) + price;
         const bag = [...(currentUserData.bagItems || []), { id: code, name: itemName, type: itemType, status: 'accepted' }];
-        const updates = { coins: newCoins, supportSent: newSent, bagItems: bag };
+        const updates = { coins: newCoins, taskCoins: 0, supportSent: newSent, bagItems: bag };
         if (code === 'royal_frame') updates.activeFrame = 'royal_frame';
         if (code === 'mystery_man') updates.mysteryMode = true;
 
@@ -1441,22 +1633,12 @@
         renderUserProfile();
         showToast(`تم شراء وتفعيل ${itemName} وارتفع مستوى الدعم`);
     }
+
     const aiFaqData = {
-        login: [
-            { q: 'كيف أثبّت بياناتي وحسابي؟', a: 'عند الدخول بحساب جوجل تُحفظ بياناتك ورصيدك وصورك في السحابة تلقائياً ولا تضيع أبداً.' },
-            { q: 'نسيت بيانات الدخول لحسابي', a: 'استخدم نفس بريد جوجل المسجل وسيتم استرجاع رقم الـ ID ورصيدك فوراً.' }
-        ],
-        wallet: [
-            { q: 'كيف أشحن العملات الذهبية؟', a: 'اضغط على رصيد العملات في أعلى الشاشة واختر الباقة المناسبة وسيُضاف الرصيد لحظياً.' },
-            { q: 'كيف يرتفع مستوى الداعم والمدعوم؟', a: 'يرتفع مستوى الداعم بإرسال الهدايا والشراء، ومستوى المدعوم باستلام الدعم في المجالس.' }
-        ],
-        banner: [
-            { q: 'ما هو مقاس البنر الإعلاني؟', a: 'المقاس المفروض هو 900×300 بكسل (نسبة 3:1) ويمكنك معاينته قبل الإرسال.' },
-            { q: 'كيف أستخدم هدية البنر من الإدارة؟', a: 'إذا منحتك الإدارة هدية بنر مجاني، ستظهر لك تلقائياً في نافذة رفع البنر بدون خصم عملات.' }
-        ],
-        ban: [
-            { q: 'لماذا وصلني تنبيه من النظام؟', a: 'نظام AECHAT AI يراقب التزام الجميع بقوانين الاحترام والخصوصية الإماراتية.' }
-        ]
+        login: [{ q: 'كيف يتم حفظ بياناتي؟', a: 'يتم حفظ حسابك تلقائياً عبر Google ولا تحتاج لإدخال كلمة المرور كل مرة إلا عند تسجيل الخروج.' }],
+        wallet: [{ q: 'ما هي نسبة الأرباح وسعر التحويل؟', a: '1,000 كوينز = $1.00. نسبة المضيف 65% (650 ألماسة) والوكالة 10%، وكل 1,000 ألماسة = $1.00 صافي عبر IBAN.' }],
+        banner: [{ q: 'كيف يعمل كأس الروم الأسبوعي؟', a: 'يبدأ الخميس وينتهي الأربعاء، ويوزع 10% من دعم الغرفة أوتوماتيكياً (70% للمالك، 15% الأول، 10% الثاني، 5% الثالث).' }],
+        ban: [{ q: 'كيف يعمل نظام الحماية؟', a: 'نظام AECHAT AI يراقب الالتزام بقوانين الاحترام والخصوصية الإماراتية على مدار الساعة.' }]
     };
 
     function showAiFaq(cat, btnEl) {
@@ -1464,36 +1646,24 @@
             btnEl.parentElement.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
         }
-        const listEl = document.getElementById('aiFaqList');
-        listEl.innerHTML = (aiFaqData[cat] || []).map(item => `
+        document.getElementById('aiFaqList').innerHTML = (aiFaqData[cat] || []).map(item => `
             <div class="menu-item" style="padding:9px 12px;font-size:11.5px;" onclick="document.getElementById('aiReplyBox').textContent='${item.a}'">
-                <span>${item.q}</span>
-                <span style="color:#f3d078;">←</span>
+                <span>${item.q}</span><span style="color:#f3d078;">←</span>
             </div>`).join('');
     }
 
     async function askAiAssistant() {
         const q = document.getElementById('aiQuestionInput').value.trim();
         if (!q) return;
-        const replyBox = document.getElementById('aiReplyBox');
-        replyBox.textContent = 'جاري التحليل والحفظ في سجل الإدارة...';
         const reply = 'تم استلام رسالتك المباشرة وتسجيلها في نظام AECHAT AI للمتابعة الفورية.';
-        await db.collection('support_tickets').add({
-            uid: currentUserData.uid,
-            userName: currentUserData.name,
-            question: q,
-            aiReply: reply,
-            createdAt: Date.now()
-        });
-        replyBox.textContent = reply;
+        await db.collection('support_tickets').add({ uid: currentUserData.uid, userName: currentUserData.name, question: q, aiReply: reply, createdAt: Date.now() });
+        document.getElementById('aiReplyBox').textContent = reply;
         document.getElementById('aiQuestionInput').value = '';
     }
-
     function listenToTransactions(uid) {
         db.collection('transactions').where('uid', '==', uid).onSnapshot((snap) => {
-            const listEl = document.getElementById('txHistoryList');
             const txs = snap.docs.map(d => d.data()).sort((a, b) => b.ts - a.ts);
-            listEl.innerHTML = txs.length ? txs.map(t => `
+            document.getElementById('txHistoryList').innerHTML = txs.length ? txs.map(t => `
                 <div style="background:#1b1812;padding:7px 10px;border-radius:9px;display:flex;justify-content:space-between;">
                     <span>${t.note}</span>
                     <span style="color:${t.amount > 0 ? '#4ade80' : '#f3d078'};font-family:'Montserrat',sans-serif;">${t.amount > 0 ? '+' : ''}${t.amount}</span>
@@ -1504,10 +1674,29 @@
     async function rechargeCoinsCloud(amount, priceLabel) {
         const newCoins = (currentUserData.coins || 0) + amount;
         await db.collection('users').doc(currentUserData.uid).update({ coins: newCoins });
-        await db.collection('transactions').add({ uid: currentUserData.uid, amount: amount, note: `شحن (${priceLabel})`, ts: Date.now() });
+        await db.collection('transactions').add({ uid: currentUserData.uid, amount: amount, note: `شحن رصيد (${priceLabel})`, ts: Date.now() });
         currentUserData.coins = newCoins;
         renderUserProfile();
         showToast(`تم شحن ${amount} عملة وتثبيتها في السحابة`);
+    }
+
+    async function saveBankDetails() {
+        const bName = document.getElementById('bankFullName').value.trim();
+        const iban = document.getElementById('bankIbanInput').value.trim();
+        const phone = document.getElementById('bankPhoneInput').value.trim();
+        if (!bName || !iban || !phone) { showToast('يرجى إكمال الاسم والآيبان ورقم الموبايل'); return; }
+        await db.collection('users').doc(currentUserData.uid).update({ bankInfo: { bName, iban, phone } });
+        showToast('تم حفظ بيانات السحب البنكي (IBAN) بأمان');
+    }
+
+    async function requestJoinAgency() {
+        const agId = document.getElementById('joinAgencyIdInput').value.trim();
+        if (!agId) { showToast('يرجى إدخال رقم ID الوكالة'); return; }
+        await db.collection('users').doc(currentUserData.uid).update({ agencyId: agId });
+        currentUserData.agencyId = agId;
+        renderUserProfile();
+        closeModal('hostCenterModal');
+        showToast(`تم ربط حسابك بالوكالة ID: ${agId}`);
     }
 
     let pendingAvatarData = '';
@@ -1533,13 +1722,6 @@
         showToast('تم حفظ وتثبيت التعديلات في السحابة');
     }
 
-    function requestJoinAgency() {
-        const agId = document.getElementById('joinAgencyIdInput').value.trim();
-        if (!agId) { showToast('يرجى إدخال رقم ID الوكالة أو العائلة'); return; }
-        closeModal('agencyModal');
-        showToast(`تم إرسال طلب الانضمام إلى ID: ${agId}`);
-    }
-
     function openRoomPage(roomId, title) {
         localStorage.setItem('activeRoomId', roomId);
         window.location.href = 'room.html';
@@ -1550,9 +1732,6 @@
         document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         document.getElementById('tab-' + tabName).classList.add('active');
         document.getElementById('nav-' + tabName).classList.add('active');
-        if (tabName === 'messages') {
-            document.getElementById('friendReqList').innerHTML = '<div style="text-align:center;color:#888;font-size:12px;padding:12px;">لا توجد طلبات صداقة معلقة حالياً</div>';
-        }
     }
 
     function openModal(id) {
@@ -1570,7 +1749,13 @@
         setTimeout(() => t.classList.remove('show'), 2600);
     }
 
-    function logoutUser() {
+    async function logoutUser() {
+        if (db && currentUserData) {
+            const myRooms = await db.collection('rooms').where('hostUid', '==', currentUserData.uid).get();
+            for (const doc of myRooms.docs) {
+                await db.collection('rooms').doc(doc.id).delete();
+            }
+        }
         if (auth) {
             auth.signOut().finally(() => { window.location.href = 'index.html'; });
         } else {
